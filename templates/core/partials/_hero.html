@@ -1,0 +1,35 @@
+{% load static %}
+<section id="inicio"
+         aria-labelledby="hero-titulo"
+         class="relative overflow-hidden bg-stone-950">
+  {# La imagen domina en su totalidad y marca la proporción natural del hero #}
+  <img src="{% static 'img/hero.webp' %}"
+       alt="Botas vaqueras y sombrero sobre la pista de madera de Dance Inline Alicante al atardecer"
+       width="1774"
+       height="887"
+       fetchpriority="high"
+       class="block min-h-[420px] w-full object-cover object-[72%_center] sm:h-auto sm:object-center">
+
+  {# Caja flotante superpuesta sobre el lado izquierdo de la imagen, con el H1 protagonista #}
+  <div class="pointer-events-none absolute inset-0 z-10 mx-auto flex max-w-7xl items-center px-4 py-6 sm:px-6 lg:px-8">
+    <div class="pointer-events-auto max-w-2xl rounded-2xl border border-white/15 bg-stone-950/75 p-6 text-center text-white shadow-2xl backdrop-blur-md sm:p-10">
+      <h1 id="hero-titulo" class="heading-hero text-5xl font-extrabold leading-[1.02] text-white sm:text-6xl lg:text-[70px]">
+        Dance Inline <span class="block text-brand-400">Alicante</span>
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-lg text-sm leading-relaxed text-stone-200 sm:text-base">
+        Country Line Dance en Alicante. Aprendemos pasos desde cero y organizamos quedadas
+        para salir a bailar juntos junto al Mediterráneo.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="#quedadas" class="btn-primary px-6 py-2.5 text-sm sm:text-base">
+          Ver próximas quedadas
+        </a>
+        <a href="#donde-estamos" class="btn-outline-light px-6 py-2.5 text-sm sm:text-base">
+          Dónde bailamos
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

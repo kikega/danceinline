@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block contenido %}
+  <header class="border-b border-stone-200 bg-white">
+    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:h-[72px] sm:px-6">
+      <a href="{% url 'core:landing' %}" class="flex items-center gap-2.5">
+        <span aria-hidden="true" class="grid size-9 place-items-center rounded-lg bg-brand-600 text-lg text-white">🤠</span>
+        <span class="text-base font-extrabold tracking-tight text-stone-900 sm:text-lg">
+          Dance Inline <span class="text-brand-600">Alicante</span>
+        </span>
+      </a>
+      <a href="{% url 'core:landing' %}" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-900">
+        ← Volver a la web
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido" class="flex min-h-[calc(100dvh-8.5rem)] items-center justify-center bg-stone-50 px-4 py-12 sm:px-6">
+    <div class="w-full max-w-md">
+      {% block auth_card %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 bg-white px-4 py-4">
+    <nav aria-label="Información legal" class="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-stone-600">
+      <a href="{% url 'core:aviso_legal' %}" class="transition-colors hover:text-brand-700 hover:underline">Aviso Legal</a>
+      <a href="{% url 'core:politica_privacidad' %}" class="transition-colors hover:text-brand-700 hover:underline">Política de Privacidad</a>
+      <a href="{% url 'core:politica_cookies' %}" class="transition-colors hover:text-brand-700 hover:underline">Política de Cookies</a>
+      <button type="button"
+              command="show-modal"
+              commandfor="cookie-settings-dialog"
+              data-cookie-open-settings
+              class="cursor-pointer transition-colors hover:text-brand-700 hover:underline">
+        Configurar cookies
+      </button>
+    </nav>
+  </footer>
+{% endblock %}

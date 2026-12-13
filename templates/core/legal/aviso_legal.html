@@ -1,0 +1,187 @@
+{% extends "core/legal/legal_base.html" %}
+
+{% block title %}Aviso Legal — {{ config.nombre_club|default:'Dance Inline Alicante' }}{% endblock %}
+{% block meta_description %}Aviso Legal y condiciones de uso de {{ config.nombre_club|default:'Dance Inline Alicante' }} conforme a la LSSI-CE (Ley 34/2002).{% endblock %}
+{% block legal_heading %}Aviso Legal{% endblock %}
+{% block legal_subtitle %}Información general del titular del sitio web y condiciones de acceso y uso conforme al artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE).{% endblock %}
+
+{% block legal_body %}
+  <section aria-labelledby="al-titular">
+    <h2 id="al-titular" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      1. Datos identificativos del titular
+    </h2>
+    <p class="mt-3">
+      En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio,
+      de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan a continuación
+      los datos identificativos del titular del sitio web <strong class="text-stone-900">{{ dominio_actual }}</strong>:
+    </p>
+
+    <dl class="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:grid-cols-2">
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Titular / Denominación</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {{ config.titular_legal|default:config.nombre_club|default:"Dance Inline Alicante" }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">NIF / CIF</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {% if config.nif_cif %}
+            {{ config.nif_cif }}
+          {% else %}
+            <span class="inline-block rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
+              [Pendiente de completar en Administración: NIF/CIF]
+            </span>
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Domicilio social / Dirección</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {% if config.domicilio_legal %}
+            {{ config.domicilio_legal }}
+          {% else %}
+            <span class="inline-block rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
+              [Pendiente de completar en Administración: Dirección postal, Alicante]
+            </span>
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Correo electrónico</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          <a href="mailto:{{ config.email }}" class="text-brand-700 underline-offset-2 hover:underline">
+            {{ config.email }}
+          </a>
+        </dd>
+      </div>
+      {% if config.telefono %}
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Teléfono de contacto</dt>
+          <dd class="mt-1 font-semibold text-stone-900">
+            <a href="tel:{{ config.telefono|cut:' ' }}" class="text-brand-700 underline-offset-2 hover:underline">
+              {{ config.telefono }}
+            </a>
+          </dd>
+        </div>
+      {% endif %}
+      {% if config.registro_asociacion %}
+        <div>
+          <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Datos registrales</dt>
+          <dd class="mt-1 font-semibold text-stone-900">{{ config.registro_asociacion }}</dd>
+        </div>
+      {% endif %}
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Dominio web</dt>
+        <dd class="mt-1 font-semibold text-stone-900">{{ dominio_actual }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="al-objeto">
+    <h2 id="al-objeto" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      2. Objeto y ámbito de aplicación
+    </h2>
+    <p class="mt-3">
+      El presente sitio web tiene por objeto informar sobre las actividades, clases, lugares de práctica y quedadas
+      de country line dance organizadas por <strong class="text-stone-900">{{ config.nombre_club|default:"Dance Inline Alicante" }}</strong>,
+      así como ofrecer una zona privada exclusiva para socios registrados (acceso a galería multimedia de quedadas y
+      participación en encuestas internas del club).
+    </p>
+    <p class="mt-3">
+      El acceso y la navegación por este sitio web atribuyen la condición de persona usuaria e implican la aceptación
+      de las condiciones recogidas en este Aviso Legal en la versión publicada en cada momento.
+    </p>
+  </section>
+
+  <section aria-labelledby="al-uso">
+    <h2 id="al-uso" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      3. Condiciones de acceso, registro y uso lícito
+    </h2>
+    <p class="mt-3">
+      El acceso a la parte pública del sitio web es gratuito y no exige registro previo. Para acceder a la galería
+      privada de fotos y vídeos y a las encuestas internas es necesario registrarse como socio facilitando datos
+      veraces y custodiando diligentemente las credenciales de acceso.
+    </p>
+    <p class="mt-3">La persona usuaria se compromete a hacer un uso lícito y diligente del sitio web y, en particular, a no:</p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li>Utilizar los contenidos con fines ilícitos, contrarios a la buena fe, al orden público o lesivos de derechos de terceros.</li>
+      <li>Suplantar la identidad de otros socios o introducir datos falsos en el registro o en las encuestas del club.</li>
+      <li>Intentar vulnerar las medidas de seguridad, acceder a cuentas ajenas o sobrecargar la infraestructura del sitio.</li>
+      <li>Descargar, redistribuir o publicar en redes sociales o canales externos fotografías o vídeos de la galería privada de socios sin autorización expresa de las personas que aparezcan en ellos y del club.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="al-propiedad">
+    <h2 id="al-propiedad" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      4. Propiedad intelectual e industrial
+    </h2>
+    <p class="mt-3">
+      Todos los contenidos de este sitio web —incluyendo textos, diseño gráfico, código fuente, logotipos, marcas,
+      fotografías, vídeos y documentos PDF informativos— son titularidad de
+      <strong class="text-stone-900">{{ config.titular_legal|default:config.nombre_club|default:"Dance Inline Alicante" }}</strong>
+      o se utilizan con autorización de sus respectivos titulares, quedando protegidos por la normativa nacional e
+      internacional de propiedad intelectual e industrial.
+    </p>
+    <p class="mt-3">
+      Queda prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, sin
+      autorización previa y por escrito del titular, salvo los límites legalmente permitidos.
+    </p>
+  </section>
+
+  <section aria-labelledby="al-imagen">
+    <h2 id="al-imagen" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      5. Derechos de imagen en quedadas y galería privada
+    </h2>
+    <p class="mt-3">
+      Durante las quedadas, clases y eventos del club pueden realizarse fotografías y vídeos de ambiente que se publican
+      exclusivamente en la galería privada para socios registrados. Si apareces en alguna imagen o vídeo publicado en el
+      sitio web y deseas solicitar su retirada, puedes escribirnos en cualquier momento a
+      <a href="mailto:{{ config.email }}" class="font-semibold text-brand-700 hover:underline">{{ config.email }}</a>
+      indicando la referencia de la imagen, y procederemos a eliminarla a la mayor brevedad.
+    </p>
+  </section>
+
+  <section aria-labelledby="al-responsabilidad">
+    <h2 id="al-responsabilidad" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      6. Exclusión de garantías, responsabilidad y enlaces externos
+    </h2>
+    <p class="mt-3">
+      El titular adopta medidas técnicas razonables para mantener la disponibilidad y seguridad del sitio web, pero no
+      garantiza la inexistencia de interrupciones temporales por mantenimiento, fallos de red o causas ajenas a su control.
+    </p>
+    <p class="mt-3">
+      Este sitio web puede contener enlaces a páginas o servicios de terceros (como redes sociales o Google Maps).
+      El titular no ejerce control sobre dichos sitios externos ni asume responsabilidad alguna por sus contenidos,
+      disponibilidad o políticas de privacidad.
+    </p>
+  </section>
+
+  <section aria-labelledby="al-privacidad">
+    <h2 id="al-privacidad" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      7. Protección de datos personales y cookies
+    </h2>
+    <p class="mt-3">
+      El tratamiento de los datos personales recabados a través de este sitio web se rige por lo dispuesto en nuestra
+      <a href="{% url 'core:politica_privacidad' %}" class="font-semibold text-brand-700 underline-offset-2 hover:underline">
+        Política de Privacidad
+      </a>
+      (conforme al RGPD y la LOPDGDD), y el uso de cookies y contenido externo embebido se detalla en nuestra
+      <a href="{% url 'core:politica_cookies' %}" class="font-semibold text-brand-700 underline-offset-2 hover:underline">
+        Política de Cookies
+      </a>.
+    </p>
+  </section>
+
+  <section aria-labelledby="al-jurisdiccion">
+    <h2 id="al-jurisdiccion" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      8. Legislación aplicable y jurisdicción
+    </h2>
+    <p class="mt-3">
+      El presente Aviso Legal se rige íntegramente por la legislación española y la normativa europea aplicable.
+      Para la resolución de cualquier controversia que pudiera derivarse del acceso o uso del sitio web, serán
+      competentes los Juzgados y Tribunales que correspondan conforme a la normativa vigente en materia procesal
+      y de defensa de las personas consumidoras y usuarias (artículo 90.2 del Real Decreto Legislativo 1/2007).
+    </p>
+  </section>
+{% endblock %}

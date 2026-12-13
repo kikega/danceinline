@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex, follow{% endblock %}
+
+{% block contenido %}
+  {% include "core/partials/_navbar.html" %}
+
+  <main id="contenido" class="bg-white">
+    {# Cabecera de documentación legal #}
+    <section class="border-b border-stone-200 bg-stone-50 py-10 sm:py-14">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <a href="{% url 'core:landing' %}"
+           class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition-colors hover:text-brand-700">
+          ← Volver a la web
+        </a>
+
+        <p class="eyebrow mt-3 block">Información legal</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
+          {% block legal_heading %}Información legal{% endblock %}
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-stone-600 sm:text-base">
+          {% block legal_subtitle %}{% endblock %}
+        </p>
+
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-stone-600">
+          <span>Última actualización:</span>
+          <time datetime="{{ fecha_legal|date:'Y-m-d' }}" class="font-semibold text-stone-900">
+            {{ fecha_legal|date:"j \d\e F \d\e Y" }}
+          </time>
+        </p>
+
+        {# Navegación entre documentos legales + acceso directo al configurador #}
+        <nav aria-label="Documentos legales" class="mt-6 flex flex-wrap items-center gap-2">
+          <a href="{% url 'core:aviso_legal' %}"
+             {% if pagina_legal_activa == 'aviso_legal' %}aria-current="page"{% endif %}
+             class="inline-flex min-h-10 items-center rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm
+                    {% if pagina_legal_activa == 'aviso_legal' %}bg-brand-600 text-white shadow-sm{% else %}border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100{% endif %}">
+            Aviso Legal
+          </a>
+          <a href="{% url 'core:politica_privacidad' %}"
+             {% if pagina_legal_activa == 'politica_privacidad' %}aria-current="page"{% endif %}
+             class="inline-flex min-h-10 items-center rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm
+                    {% if pagina_legal_activa == 'politica_privacidad' %}bg-brand-600 text-white shadow-sm{% else %}border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100{% endif %}">
+            Política de Privacidad
+          </a>
+          <a href="{% url 'core:politica_cookies' %}"
+             {% if pagina_legal_activa == 'politica_cookies' %}aria-current="page"{% endif %}
+             class="inline-flex min-h-10 items-center rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm
+                    {% if pagina_legal_activa == 'politica_cookies' %}bg-brand-600 text-white shadow-sm{% else %}border border-stone-200 bg-white text-stone-700 hover:border-stone-300 hover:bg-stone-100{% endif %}">
+            Política de Cookies
+          </a>
+          <button type="button"
+                  command="show-modal"
+                  commandfor="cookie-settings-dialog"
+                  data-cookie-open-settings
+                  class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3.5 py-2 text-xs font-semibold text-brand-800 transition-colors hover:bg-brand-100 sm:text-sm">
+            Configurar cookies
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    {# Contenido principal del documento #}
+    <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div class="space-y-10 text-sm leading-relaxed text-stone-700 sm:text-base">
+        {% block legal_body %}{% endblock %}
+      </div>
+
+      {# Nota informativa (disclaimer) #}
+      <aside aria-label="Nota informativa"
+             class="mt-12 rounded-2xl border border-stone-200 bg-stone-50 p-5 text-xs leading-relaxed text-stone-600">
+        <p>
+          <strong class="font-semibold text-stone-800">Nota informativa:</strong>
+          Este documento es una plantilla técnica adaptada al funcionamiento real del sitio web con fines informativos.
+          Revisa los datos identificativos en el panel de administración y consulta con un profesional jurídico
+          especializado para asesoramiento legal específico a tu situación.
+        </p>
+      </aside>
+    </article>
+  </main>
+
+  {% include "core/partials/_footer.html" %}
+{% endblock %}

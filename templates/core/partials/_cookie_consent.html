@@ -1,0 +1,157 @@
+{# Gestor de consentimiento de cookies conforme a AEPD, LSSI-CE Art. 22.2, ePrivacy y RGPD #}
+
+{# 1.ª capa — Banner informativo no bloqueante con botones de igual prominencia #}
+<aside id="cookie-banner"
+       role="region"
+       aria-label="Aviso de cookies"
+       data-cookie-banner
+       hidden
+       class="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-5">
+  <div class="mx-auto max-w-5xl rounded-2xl border border-stone-200 bg-white/95 p-5 shadow-2xl backdrop-blur-md sm:p-6">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-extrabold text-stone-900 sm:text-base">
+          Tu privacidad y el uso de cookies
+        </p>
+        <p class="mt-1.5 text-xs leading-relaxed text-stone-600 sm:text-sm">
+          Utilizamos <strong class="font-semibold text-stone-800">cookies técnicas necesarias</strong> para la seguridad
+          de los formularios y la sesión de socios, y opcionalmente
+          <strong class="font-semibold text-stone-800">contenido externo de terceros (Google Maps)</strong> para mostrar
+          el mapa interactivo en el pie de página. Puedes aceptar, rechazar todas las no esenciales o configurar tus
+          preferencias en cualquier momento. Consulta nuestra
+          <a href="{% url 'core:politica_cookies' %}" class="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+            Política de Cookies
+          </a>
+          y
+          <a href="{% url 'core:politica_privacidad' %}" class="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+            Política de Privacidad
+          </a>.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center lg:shrink-0">
+        <button type="button"
+                command="show-modal"
+                commandfor="cookie-settings-dialog"
+                data-cookie-open-settings
+                class="btn-secondary text-xs sm:text-sm">
+          Configurar
+        </button>
+        <button type="button"
+                data-cookie-reject-all
+                class="btn bg-stone-900 text-xs text-white shadow-sm hover:bg-stone-800 sm:text-sm">
+          Rechazar todas
+        </button>
+        <button type="button"
+                data-cookie-accept-all
+                class="btn-primary text-xs sm:text-sm">
+          Aceptar todas
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+{# 2.ª capa — Modal <dialog> nativo de configuración granular #}
+<dialog id="cookie-settings-dialog"
+        class="cookie-dialog"
+        closedby="any"
+        aria-labelledby="cookie-dialog-title"
+        data-cookie-dialog>
+  <div class="flex max-h-[90dvh] flex-col">
+    <header class="flex items-start justify-between gap-4 border-b border-stone-200 bg-stone-50 px-5 py-4 sm:px-7 sm:py-5">
+      <div>
+        <p class="eyebrow">Preferencias de privacidad</p>
+        <h2 id="cookie-dialog-title" class="mt-1 text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+          Configuración de cookies
+        </h2>
+      </div>
+      <button type="button"
+              command="close"
+              commandfor="cookie-settings-dialog"
+              class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-stone-500 transition-colors hover:bg-stone-200 hover:text-stone-900"
+              aria-label="Cerrar configuración de cookies">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+      <p class="text-sm leading-relaxed text-stone-600">
+        Elige qué categorías deseas permitir. Las cookies técnicas son imprescindibles para que la web funcione con
+        seguridad y no pueden desactivarse. Puedes cambiar o revocar tu decisión en cualquier momento.
+      </p>
+
+      {# Categoría 1: Técnicas / Necesarias #}
+      <section class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-sm font-bold text-stone-900 sm:text-base">Cookies técnicas y necesarias</h3>
+              <span class="status-badge status-badge--activa">Siempre activas</span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600 sm:text-sm">
+              Necesarias para proteger formularios (<code>csrftoken</code>), mantener la sesión de socios registrados
+              (<code>sessionid</code>) y recordar tu propia elección sobre cookies (<code>danceinline_cookie_consent</code>).
+            </p>
+          </div>
+          <input type="checkbox"
+                 role="switch"
+                 checked
+                 disabled
+                 class="cookie-switch mt-0.5 shrink-0"
+                 aria-label="Cookies técnicas y necesarias siempre activas">
+        </div>
+      </section>
+
+      {# Categoría 2: Contenido externo de terceros (Google Maps) #}
+      <section class="rounded-xl border border-stone-200 bg-white p-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <label for="cookie-toggle-externos" class="cursor-pointer text-sm font-bold text-stone-900 sm:text-base">
+              Contenido externo de terceros (Google Maps)
+            </label>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600 sm:text-sm">
+              Permite cargar el mapa interactivo de Google Maps en el pie de página para ubicar nuestro punto de
+              encuentro en Alicante. Al activarlo, tu navegador se conectará a servidores de Google LLC, que puede
+              instalar cookies propias (como <code>NID</code>, <code>SOCS</code> o <code>CONSENT</code>).
+            </p>
+          </div>
+          <input type="checkbox"
+                 role="switch"
+                 id="cookie-toggle-externos"
+                 data-cookie-toggle="externos"
+                 class="cookie-switch mt-0.5 shrink-0">
+        </div>
+      </section>
+
+      <p class="text-xs text-stone-500">
+        Más información en nuestra
+        <a href="{% url 'core:politica_cookies' %}" class="font-semibold text-brand-700 hover:underline">Política de Cookies</a>,
+        <a href="{% url 'core:politica_privacidad' %}" class="font-semibold text-brand-700 hover:underline">Política de Privacidad</a>
+        y
+        <a href="{% url 'core:aviso_legal' %}" class="font-semibold text-brand-700 hover:underline">Aviso Legal</a>.
+      </p>
+    </div>
+
+    <footer class="flex flex-col gap-2.5 border-t border-stone-200 bg-stone-50 px-5 py-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:px-7">
+      <button type="button"
+              data-cookie-reject-all
+              class="btn bg-stone-900 text-xs text-white hover:bg-stone-800 sm:text-sm">
+        Rechazar no esenciales
+      </button>
+      <button type="button"
+              data-cookie-save
+              class="btn-secondary text-xs sm:text-sm">
+        Guardar preferencias
+      </button>
+      <button type="button"
+              data-cookie-accept-all
+              class="btn-primary text-xs sm:text-sm">
+        Aceptar todas
+      </button>
+    </footer>
+  </div>
+</dialog>

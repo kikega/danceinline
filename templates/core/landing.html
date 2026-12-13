@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block preload %}
+  <link rel="preload" as="image" href="{% static 'img/hero.webp' %}" fetchpriority="high" type="image/webp">
+{% endblock %}
+
+{% block structured_data %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DanceGroup",
+    "name": "Dance Inline Alicante",
+    "description": "Club y comunidad de country line dance en Alicante. Clases semanales, pistas de baile y quedadas para bailar.",
+    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'core:landing' %}",
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/hero.webp' %}",
+    "email": "{{ config.email|escapejs }}",
+    "areaServed": {
+      "@type": "City",
+      "name": "Alicante"
+    }
+    {% if quedada_proxima %},
+    "event": {
+      "@type": "DanceEvent",
+      "name": "{{ quedada_proxima.titulo|escapejs }}",
+      "startDate": "{{ quedada_proxima.fecha|date:'Y-m-d' }}T{{ quedada_proxima.hora|time:'H:i' }}:00",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "{{ quedada_proxima.lugar|escapejs }}",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "{{ quedada_proxima.direccion|default:quedada_proxima.lugar|escapejs }}",
+          "addressLocality": "Alicante",
+          "addressCountry": "ES"
+        }
+      }
+    }
+    {% endif %}
+  }
+  </script>
+{% endblock %}
+
+{% block contenido %}
+  {% include "core/partials/_navbar.html" %}
+
+  <main id="contenido">
+    {# 1 — Hero con H1 Dance Inline Alicante #}
+    {% include "core/partials/_hero.html" %}
+
+    {# 2 — Dónde estamos (pistas de baile habituales) #}
+    {% include "core/partials/_donde_estamos.html" %}
+
+    {# 3 — Quedadas para bailar #}
+    {% include "core/partials/_quedadas.html" %}
+
+    {# 4 — Secciones exclusivas para usuarios registrados (encuestas activas y galería) #}
+    {% if user_autenticado %}
+      {% if encuestas_activas %}
+        {% include "core/partials/_encuestas.html" %}
+      {% endif %}
+      {% include "core/partials/_galeria.html" %}
+    {% endif %}
+  </main>
+
+  {# 5 — Footer contacto #}
+  {% include "core/partials/_footer.html" %}
+
+  {# 6 — Visores modales exclusivos para usuarios registrados #}
+  {% if user_autenticado %}
+    {% if encuestas_activas %}
+      {% include "core/partials/_encuesta_modals.html" %}
+    {% endif %}
+    {% include "core/partials/_galeria_modal.html" %}
+  {% endif %}
+{% endblock %}

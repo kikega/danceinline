@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block robots %}noindex, nofollow{% endblock %}
+
+{% block contenido %}
+  {% include "core/partials/_navbar.html" %}
+
+  <main id="contenido" class="min-h-[calc(100dvh-4.5rem)] bg-stone-50 py-10 sm:py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+      {# Barra superior de navegación contextual del panel #}
+      <div class="mb-8 flex flex-col gap-4 border-b border-stone-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <a href="{% url 'core:landing' %}"
+             class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 transition-colors hover:text-brand-700">
+            ← Volver a la web
+          </a>
+          <p class="eyebrow mt-2 block">Panel de administración</p>
+          <h1 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
+            {% block panel_heading %}Gestión de encuestas{% endblock %}
+          </h1>
+          {% block panel_subtitle %}{% endblock %}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          {% block panel_actions %}
+            <a href="{% url 'encuestas:panel_lista' %}" class="btn-secondary text-xs sm:text-sm">
+              Todas las encuestas
+            </a>
+            <a href="{% url 'encuestas:panel_crear' %}" class="btn-primary text-xs sm:text-sm">
+              + Nueva encuesta
+            </a>
+          {% endblock %}
+        </div>
+      </div>
+
+      {% block panel_body %}{% endblock %}
+    </div>
+  </main>
+{% endblock %}

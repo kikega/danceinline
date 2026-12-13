@@ -1,0 +1,239 @@
+{% extends "core/legal/legal_base.html" %}
+
+{% block title %}Política de Privacidad — {{ config.nombre_club|default:'Dance Inline Alicante' }}{% endblock %}
+{% block meta_description %}Política de Privacidad y protección de datos de {{ config.nombre_club|default:'Dance Inline Alicante' }} conforme al RGPD (UE 2016/679) y la LOPDGDD (Ley Orgánica 3/2018).{% endblock %}
+{% block legal_heading %}Política de Privacidad{% endblock %}
+{% block legal_subtitle %}Información detallada sobre cómo tratamos tus datos personales conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).{% endblock %}
+
+{% block legal_body %}
+  <section aria-labelledby="pp-responsable">
+    <h2 id="pp-responsable" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      1. Responsable del tratamiento
+    </h2>
+    <p class="mt-3">
+      De conformidad con el artículo 13 del RGPD y el artículo 11 de la LOPDGDD, te informamos de que el responsable
+      del tratamiento de los datos personales recogidos a través de <strong class="text-stone-900">{{ dominio_actual }}</strong> es:
+    </p>
+    <dl class="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-5 sm:grid-cols-2">
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Responsable</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {{ config.titular_legal|default:config.nombre_club|default:"Dance Inline Alicante" }}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">NIF / CIF</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {% if config.nif_cif %}
+            {{ config.nif_cif }}
+          {% else %}
+            <span class="inline-block rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
+              [Pendiente de completar en Administración: NIF/CIF]
+            </span>
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Dirección postal</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          {% if config.domicilio_legal %}
+            {{ config.domicilio_legal }}
+          {% else %}
+            <span class="inline-block rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-900">
+              [Pendiente de completar en Administración: Dirección postal, Alicante]
+            </span>
+          {% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-xs font-bold uppercase tracking-wider text-stone-500">Correo de contacto y derechos RGPD</dt>
+        <dd class="mt-1 font-semibold text-stone-900">
+          <a href="mailto:{{ config.email }}" class="text-brand-700 underline-offset-2 hover:underline">
+            {{ config.email }}
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="pp-datos">
+    <h2 id="pp-datos" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      2. Datos personales que tratamos y procedencia
+    </h2>
+    <p class="mt-3">
+      Todos los datos que tratamos proceden directamente de la persona interesada y se limitan a los estrictamente
+      necesarios para las actividades del club (principio de minimización de datos, Art. 5.1.c RGPD):
+    </p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li><strong class="text-stone-900">Cuenta de socio:</strong> correo electrónico, nombre, apellidos (opcionales), contraseña almacenada mediante algoritmo criptográfico irreversible (hash) y fechas de alta y último acceso.</li>
+      <li><strong class="text-stone-900">Recuperación de contraseña:</strong> envío de un correo electrónico transaccional con un enlace temporal de restablecimiento.</li>
+      <li><strong class="text-stone-900">Participación en encuestas del club:</strong> opciones elegidas y comentarios u observaciones voluntarias para organizar cenas, comidas, viajes o encuentros. Si decides incluir voluntariamente alergias o intolerancias alimentarias en el campo de observaciones, estos datos se tratan únicamente para organizar el evento con base en tu consentimiento explícito (Art. 9.2.a RGPD).</li>
+      <li><strong class="text-stone-900">Contacto directo:</strong> los datos que nos facilites al escribirnos por correo electrónico o llamarnos por teléfono.</li>
+      <li><strong class="text-stone-900">Galería de quedadas:</strong> fotografías y vídeos de ambiente de las actividades del club, accesibles exclusivamente a socios registrados.</li>
+      <li><strong class="text-stone-900">Datos técnicos y cookies:</strong> cookies técnicas imprescindibles para la seguridad y la sesión, y preferencia de consentimiento de cookies.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pp-finalidades">
+    <h2 id="pp-finalidades" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      3. Finalidades, bases jurídicas y plazos de conservación
+    </h2>
+    <p class="mt-3">
+      En la siguiente tabla detallamos cada tratamiento realizado, su base de legitimación conforme al artículo 6.1
+      (y, en su caso, artículo 9.2) del RGPD, y el plazo durante el cual conservamos los datos:
+    </p>
+
+    <div class="table-wrapper mt-5 rounded-2xl border border-stone-200 bg-white">
+      <table class="responsive-table w-full text-left text-sm">
+        <thead class="bg-stone-100 text-xs font-bold uppercase tracking-wider text-stone-700">
+          <tr>
+            <th scope="col" class="px-4 py-3.5">Finalidad</th>
+            <th scope="col" class="px-4 py-3.5">Base jurídica (RGPD)</th>
+            <th scope="col" class="px-4 py-3.5">Plazo de conservación</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200">
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-semibold text-stone-900">
+              Gestión de cuenta de socio, autenticación y acceso a galería privada
+            </th>
+            <td data-label="Base jurídica" class="px-4 py-3.5 text-stone-700">
+              Ejecución de la relación con el socio / servicio solicitado (Art. 6.1.b) y consentimiento al registrarse (Art. 6.1.a).
+            </td>
+            <td data-label="Conservación" class="px-4 py-3.5 text-stone-700">
+              Mientras mantengas tu cuenta activa y, tras su baja, bloqueados durante los plazos legales de prescripción.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-semibold text-stone-900">
+              Encuestas internas de eventos, menús y viajes (incl. observaciones o alergias)
+            </th>
+            <td data-label="Base jurídica" class="px-4 py-3.5 text-stone-700">
+              Consentimiento de la persona interesada (Art. 6.1.a) y, para alergias/intolerancias voluntarias, consentimiento explícito (Art. 9.2.a).
+            </td>
+            <td data-label="Conservación" class="px-4 py-3.5 text-stone-700">
+              Durante la organización y celebración del evento o hasta que solicites su supresión.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-semibold text-stone-900">
+              Atención de consultas por correo electrónico o teléfono
+            </th>
+            <td data-label="Base jurídica" class="px-4 py-3.5 text-stone-700">
+              Consentimiento al contactar (Art. 6.1.a) e interés legítimo en responder consultas (Art. 6.1.f).
+            </td>
+            <td data-label="Conservación" class="px-4 py-3.5 text-stone-700">
+              El tiempo necesario para atender la consulta y un máximo de 12 meses salvo obligación legal.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-semibold text-stone-900">
+              Seguridad del sitio, prevención de fraude CSRF y gestión de sesiones
+            </th>
+            <td data-label="Base jurídica" class="px-4 py-3.5 text-stone-700">
+              Interés legítimo en garantizar la seguridad de la plataforma (Art. 6.1.f) y obligación legal (Art. 6.1.c).
+            </td>
+            <td data-label="Conservación" class="px-4 py-3.5 text-stone-700">
+              Según vigencia técnica de cada cookie o registro de seguridad.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-semibold text-stone-900">
+              Carga de mapa interactivo embebido (Google Maps)
+            </th>
+            <td data-label="Base jurídica" class="px-4 py-3.5 text-stone-700">
+              Consentimiento previo y revocable mediante el panel de cookies (Art. 6.1.a RGPD y Art. 22.2 LSSI-CE).
+            </td>
+            <td data-label="Conservación" class="px-4 py-3.5 text-stone-700">
+              Tu elección de cookies se guarda 12 meses; puedes revocarla en cualquier momento.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="pp-destinatarios">
+    <h2 id="pp-destinatarios" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      4. Destinatarios y transferencias internacionales de datos
+    </h2>
+    <p class="mt-3">
+      Tus datos personales <strong class="text-stone-900">no se venden ni se ceden a terceros</strong> con fines
+      comerciales o publicitarios. Únicamente podrán acceder a ellos:
+    </p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li><strong class="text-stone-900">Proveedores tecnológicos (encargados del tratamiento):</strong> servicios de alojamiento web (hosting), base de datos y envío de correo electrónico transaccional, bajo contrato conforme al artículo 28 del RGPD.</li>
+      <li><strong class="text-stone-900">Administraciones públicas o autoridades competentes:</strong> únicamente cuando exista obligación legal.</li>
+      <li><strong class="text-stone-900">Google LLC (Google Maps y Google Fonts):</strong> el mapa interactivo de Google Maps solo se carga si otorgas tu consentimiento expreso en el gestor de cookies. La carga de tipografías web desde Google Fonts puede implicar la transmisión técnica de tu dirección IP a servidores de Google LLC. Google LLC está adherida al <em>Marco de Privacidad de Datos UE-EE. UU.</em> (Data Privacy Framework) y aplica Cláusulas Contractuales Tipo aprobadas por la Comisión Europea.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pp-derechos">
+    <h2 id="pp-derechos" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      5. Derechos de las personas interesadas
+    </h2>
+    <p class="mt-3">
+      Puedes ejercer en cualquier momento y de forma gratuita los siguientes derechos reconocidos por los artículos
+      15 a 22 del RGPD y la LOPDGDD:
+    </p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li><strong class="text-stone-900">Acceso:</strong> conocer si tratamos tus datos personales y obtener copia de los mismos.</li>
+      <li><strong class="text-stone-900">Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+      <li><strong class="text-stone-900">Supresión («derecho al olvido»):</strong> solicitar la eliminación de tu cuenta y datos cuando ya no sean necesarios o retires tu consentimiento.</li>
+      <li><strong class="text-stone-900">Oposición y limitación del tratamiento:</strong> oponerte a determinados tratamientos o pedir que limitemos su uso en los supuestos legales.</li>
+      <li><strong class="text-stone-900">Portabilidad:</strong> recibir tus datos en un formato estructurado, de uso común y lectura mecánica.</li>
+      <li><strong class="text-stone-900">Retirada del consentimiento:</strong> revocar el consentimiento otorgado en cualquier momento sin que ello afecte a la licitud del tratamiento previo.</li>
+    </ul>
+    <div class="mt-4 rounded-2xl border border-brand-200 bg-brand-50/70 p-5 text-stone-800">
+      <p class="font-bold text-stone-900">¿Cómo ejercer tus derechos?</p>
+      <p class="mt-1.5 text-sm leading-relaxed">
+        Envía un correo electrónico a
+        <a href="mailto:{{ config.email }}" class="font-semibold text-brand-700 underline-offset-2 hover:underline">{{ config.email }}</a>
+        indicando el derecho que deseas ejercer y facilitando información suficiente para verificar tu identidad
+        (por ejemplo, escribiendo desde el mismo correo asociado a tu cuenta de socio).
+      </p>
+      <p class="mt-2 text-sm leading-relaxed">
+        Asimismo, si consideras que el tratamiento de tus datos no se ajusta a la normativa vigente, tienes derecho
+        a presentar una reclamación ante la <strong class="text-stone-900">Agencia Española de Protección de Datos (AEPD)</strong>
+        a través de
+        <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-700 underline-offset-2 hover:underline">
+          www.aepd.es
+        </a>
+        (C/ Jorge Juan, 6, 28001 Madrid).
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pp-menores">
+    <h2 id="pp-menores" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      6. Menores de edad
+    </h2>
+    <p class="mt-3">
+      Conforme al artículo 7 de la LOPDGDD, el registro de cuenta y la prestación autónoma de consentimiento en este
+      sitio web están dirigidos a personas mayores de <strong class="text-stone-900">14 años</strong>. Si eres menor
+      de 14 años, necesitarás la autorización previa de tu madre, padre o representante legal.
+    </p>
+  </section>
+
+  <section aria-labelledby="pp-seguridad">
+    <h2 id="pp-seguridad" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      7. Medidas de seguridad
+    </h2>
+    <p class="mt-3">
+      En cumplimiento del artículo 32 del RGPD, aplicamos medidas técnicas y organizativas apropiadas para garantizar
+      un nivel de seguridad adecuado al riesgo, entre ellas el cifrado irreversible de contraseñas, protección frente
+      a ataques CSRF, control de acceso autenticado para la galería y las encuestas internas, y limitación del acceso
+      administrativo al personal autorizado del club.
+    </p>
+  </section>
+
+  <section aria-labelledby="pp-cambios">
+    <h2 id="pp-cambios" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      8. Modificaciones de la Política de Privacidad
+    </h2>
+    <p class="mt-3">
+      Podemos actualizar esta Política de Privacidad para adaptarla a novedades legislativas, criterios de la AEPD
+      o mejoras técnicas del sitio web. La fecha de la última revisión figura siempre en la cabecera de esta página.
+    </p>
+  </section>
+{% endblock %}

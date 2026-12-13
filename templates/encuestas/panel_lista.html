@@ -1,0 +1,220 @@
+{% extends "encuestas/panel_base.html" %}
+
+{% block title %}Gestión de encuestas — Dance Inline Alicante{% endblock %}
+
+{% block panel_heading %}Gestión de encuestas{% endblock %}
+
+{% block panel_subtitle %}
+  <p class="mt-1.5 max-w-2xl text-sm text-stone-600">
+    Crea, edita y controla las encuestas exclusivas para socios, adjunta documentos PDF y consulta las respuestas en tiempo real.
+  </p>
+{% endblock %}
+
+{% block panel_actions %}
+  <a href="{% url 'encuestas:panel_crear' %}" class="btn-primary text-xs sm:text-sm">
+    + Nueva encuesta
+  </a>
+{% endblock %}
+
+{% block panel_body %}
+  {# Tarjetas KPI #}
+  <section aria-label="Resumen de encuestas" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Activas ahora</p>
+      <p class="mt-2 text-3xl font-extrabold text-brand-600">{{ kpis.activas }}</p>
+      <p class="mt-1 text-xs text-stone-500">Visibles en la landing</p>
+    </div>
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Total creadas</p>
+      <p class="mt-2 text-3xl font-extrabold text-stone-900">{{ kpis.total }}</p>
+      <p class="mt-1 text-xs text-stone-500">Histórico del club</p>
+    </div>
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Participaciones</p>
+      <p class="mt-2 text-3xl font-extrabold text-stone-900">{{ kpis.votos }}</p>
+      <p class="mt-1 text-xs text-stone-500">Votos registrados</p>
+    </div>
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+      <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Con quedada</p>
+      <p class="mt-2 text-3xl font-extrabold text-stone-900">{{ kpis.con_quedada }}</p>
+      <p class="mt-1 text-xs text-stone-500">Con popup en evento</p>
+    </div>
+  </section>
+
+  {# Filtros #}
+  <search class="mt-7 block rounded-2xl border border-stone-200 bg-white p-4 shadow-xs sm:p-5">
+    <form method="get" action="{% url 'encuestas:panel_lista' %}" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-5">
+        <label for="filtro-q" class="mb-1 block text-xs font-semibold text-stone-600">Buscar por título o quedada</label>
+        <input id="filtro-q"
+               type="search"
+               name="q"
+               value="{{ filtro_q }}"
+               placeholder="Ej.: Cena de Navidad, viaje..."
+               class="input">
+      </div>
+      <div class="lg:col-span-3">
+        <label for="filtro-estado" class="mb-1 block text-xs font-semibold text-stone-600">Estado</label>
+        <select id="filtro-estado" name="estado" class="input">
+          <option value="">Todos los estados</option>
+          <option value="activa" {% if filtro_estado == 'activa' %}selected{% endif %}>Activas</option>
+          <option value="programada" {% if filtro_estado == 'programada' %}selected{% endif %}>Programadas</option>
+          <option value="finalizada" {% if filtro_estado == 'finalizada' %}selected{% endif %}>Finalizadas</option>
+          <option value="inactiva" {% if filtro_estado == 'inactiva' %}selected{% endif %}>Inactivas</option>
+        </select>
+      </div>
+      <div class="lg:col-span-2">
+        <label for="filtro-categoria" class="mb-1 block text-xs font-semibold text-stone-600">Categoría</label>
+        <select id="filtro-categoria" name="categoria" class="input">
+          <option value="">Todas</option>
+          {% for clave, etiqueta in categorias %}
+            <option value="{{ clave }}" {% if filtro_categoria == clave %}selected{% endif %}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="flex items-center gap-2 lg:col-span-2">
+        <button type="submit" class="btn-primary flex-1 px-4 py-2.5 text-sm">Filtrar</button>
+        {% if filtro_q or filtro_estado or filtro_categoria %}
+          <a href="{% url 'encuestas:panel_lista' %}" class="btn-secondary px-3 py-2.5 text-sm" aria-label="Limpiar filtros">
+            ✕
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </search>
+
+  {# Listado en tabla responsiva #}
+  <section class="mt-6 rounded-2xl border border-stone-200 bg-white shadow-xs">
+    {% if encuestas %}
+      <div tabindex="0" role="region" aria-labelledby="tabla-encuestas-caption" class="table-wrapper">
+        <table class="responsive-table w-full text-left text-sm">
+          <caption id="tabla-encuestas-caption" class="sr-only">Listado de encuestas del club</caption>
+          <thead class="border-b border-stone-200 bg-stone-50 text-xs font-bold uppercase tracking-wider text-stone-600">
+            <tr>
+              <th scope="col" class="px-5 py-3.5">Encuesta</th>
+              <th scope="col" class="px-4 py-3.5">Categoría</th>
+              <th scope="col" class="px-4 py-3.5">Estado</th>
+              <th scope="col" class="px-4 py-3.5">Plazo</th>
+              <th scope="col" class="px-4 py-3.5 text-center">Votos</th>
+              <th scope="col" class="px-5 py-3.5 text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200">
+            {% for encuesta in encuestas %}
+              <tr class="transition-colors hover:bg-stone-50/80">
+                <th scope="row" class="px-5 py-4 font-normal">
+                  <p class="font-bold text-stone-900">{{ encuesta.titulo }}</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+                    <span>{{ encuesta.opciones.all|length }} opciones</span>
+                    {% if encuesta.quedada %}
+                      <span class="rounded bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
+                        Quedada: {{ encuesta.quedada.titulo|truncatechars:28 }}
+                      </span>
+                    {% endif %}
+                    {% if encuesta.archivo_pdf %}
+                      <a href="{% url 'encuestas:descargar_pdf' encuesta.pk %}"
+                         target="_blank"
+                         rel="noopener noreferrer"
+                         class="rounded bg-brand-50 px-2 py-0.5 font-semibold text-brand-700 hover:bg-brand-100">
+                        PDF adjunto
+                      </a>
+                    {% endif %}
+                  </div>
+                </th>
+                <td data-label="Categoría" class="px-4 py-4 text-stone-700">
+                  {{ encuesta.get_categoria_display }}
+                </td>
+                <td data-label="Estado" class="px-4 py-4">
+                  <span class="status-badge status-badge--{{ encuesta.estado_clave }}">
+                    {{ encuesta.estado_etiqueta }}
+                  </span>
+                </td>
+                <td data-label="Plazo" class="px-4 py-4 text-xs text-stone-600">
+                  {% if encuesta.fecha_fin %}
+                    Hasta {{ encuesta.fecha_fin|date:"d/m/Y H:i" }}
+                  {% else %}
+                    Sin fecha límite
+                  {% endif %}
+                </td>
+                <td data-label="Votos" class="px-4 py-4 text-center font-bold text-stone-900">
+                  {{ encuesta.total_votos }}
+                </td>
+                <td data-label="Acciones" class="px-5 py-4">
+                  <div class="flex flex-wrap items-center justify-end gap-2">
+                    <a href="{% url 'encuestas:panel_resultados' encuesta.pk %}"
+                       class="btn-secondary min-h-9 px-3 py-1.5 text-xs">
+                      Resultados
+                    </a>
+                    <a href="{% url 'encuestas:panel_editar' encuesta.pk %}"
+                       class="btn-secondary min-h-9 px-3 py-1.5 text-xs">
+                      Editar
+                    </a>
+                    <form method="post" action="{% url 'encuestas:panel_toggle_activa' encuesta.pk %}" class="inline">
+                      {% csrf_token %}
+                      <button type="submit" class="btn-secondary min-h-9 px-3 py-1.5 text-xs">
+                        {% if encuesta.activa %}Desactivar{% else %}Activar{% endif %}
+                      </button>
+                    </form>
+                    <button type="button"
+                            command="show-modal"
+                            commandfor="confirmar-eliminar-{{ encuesta.pk }}"
+                            class="btn-danger min-h-9 px-3 py-1.5 text-xs">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {# Diálogos nativos de confirmación de borrado #}
+      {% for encuesta in encuestas %}
+        <dialog id="confirmar-eliminar-{{ encuesta.pk }}"
+                class="confirm-dialog"
+                closedby="any"
+                aria-labelledby="eliminar-titulo-{{ encuesta.pk }}">
+          <div class="p-6">
+            <h1 id="eliminar-titulo-{{ encuesta.pk }}" class="text-lg font-extrabold text-stone-900">
+              ¿Eliminar esta encuesta?
+            </h1>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">
+              Se eliminará definitivamente <strong class="font-semibold text-stone-900">«{{ encuesta.titulo }}»</strong>
+              junto con sus {{ encuesta.total_votos }} {% if encuesta.total_votos == 1 %}voto{% else %}votos{% endif %}. Esta acción no se puede deshacer.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+              <button type="button"
+                      autofocus
+                      command="close"
+                      commandfor="confirmar-eliminar-{{ encuesta.pk }}"
+                      class="btn-secondary px-4 py-2 text-sm">
+                Cancelar
+              </button>
+              <form method="post" action="{% url 'encuestas:panel_eliminar' encuesta.pk %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="btn-danger px-4 py-2 text-sm">
+                  Sí, eliminar
+                </button>
+              </form>
+            </div>
+          </div>
+        </dialog>
+      {% endfor %}
+    {% else %}
+      <div class="p-12 text-center">
+        <p class="text-base font-bold text-stone-900">No hay encuestas que coincidan</p>
+        <p class="mt-1.5 text-sm text-stone-600">
+          {% if filtro_q or filtro_estado or filtro_categoria %}
+            Prueba a limpiar los filtros o crea una nueva encuesta para los socios.
+          {% else %}
+            Crea tu primera encuesta de menú, viaje o encuentro para que los socios puedan votar desde la landing.
+          {% endif %}
+        </p>
+        <a href="{% url 'encuestas:panel_crear' %}" class="btn-primary mt-5 text-sm">
+          + Crear primera encuesta
+        </a>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

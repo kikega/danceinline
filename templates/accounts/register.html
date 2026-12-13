@@ -1,0 +1,96 @@
+{% extends "accounts/auth_base.html" %}
+
+{% block title %}Crear cuenta — Dance Inline Alicante{% endblock %}
+
+{% block auth_card %}
+  <section aria-labelledby="register-heading" class="rounded-2xl border border-stone-200 bg-white p-7 shadow-sm sm:p-9">
+    <p class="eyebrow">Únete al club</p>
+    <h1 id="register-heading" class="mt-2 text-2xl font-extrabold text-stone-900 sm:text-3xl">Crear cuenta</h1>
+    <p class="mt-2 text-sm text-stone-600">
+      Regístrate gratis para desbloquear la galería de fotos y vídeos y las secciones exclusivas para socios.
+    </p>
+
+    <form method="post" action="{% url 'accounts:register' %}" class="mt-6">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div role="alert" class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="space-y-4">
+        {% include "accounts/partials/_field.html" with field=form.email %}
+        {% include "accounts/partials/_field.html" with field=form.nombre %}
+        {% include "accounts/partials/_field.html" with field=form.password1 %}
+        {% include "accounts/partials/_field.html" with field=form.password2 %}
+
+        {# Consentimiento explícito RGPD / LOPDGDD (casilla no premarcada) #}
+        <div class="pt-1">
+          <label for="{{ form.aceptar_privacidad.id_for_label }}"
+                 class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-xs leading-relaxed text-stone-700 transition-colors hover:border-stone-300">
+            {{ form.aceptar_privacidad }}
+            <span>
+              He leído y acepto la
+              <a href="{% url 'core:politica_privacidad' %}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+                Política de Privacidad
+              </a>
+              y el
+              <a href="{% url 'core:aviso_legal' %}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-800">
+                Aviso Legal
+              </a>,
+              y confirmo ser mayor de 14 años (o contar con autorización legal).
+              <span aria-hidden="true" class="text-brand-600">*</span>
+            </span>
+          </label>
+          {% if form.aceptar_privacidad.errors %}
+            <ul role="alert" class="mt-1.5 list-none space-y-0.5">
+              {% for error in form.aceptar_privacidad.errors %}
+                <li class="text-xs font-semibold text-red-600">⚠ {{ error }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary mt-6 w-full py-3 text-base">
+        Crear cuenta
+      </button>
+
+      {# 1.ª capa informativa sobre protección de datos (Art. 11 LOPDGDD / Art. 13 RGPD) #}
+      <aside aria-label="Información básica sobre protección de datos"
+             class="mt-5 rounded-xl border border-stone-200 bg-stone-50 p-3.5 text-[11px] leading-relaxed text-stone-600">
+        <p class="font-bold text-stone-800">Información básica sobre protección de datos</p>
+        <p class="mt-1">
+          <strong class="text-stone-700">Responsable:</strong>
+          {{ config.titular_legal|default:config.nombre_club|default:"Dance Inline Alicante" }}.
+          <strong class="text-stone-700">Finalidad:</strong>
+          gestionar tu cuenta de socio, el acceso a la galería privada y la participación en encuestas del club.
+          <strong class="text-stone-700">Legitimación:</strong>
+          tu consentimiento y la relación como socio.
+          <strong class="text-stone-700">Destinatarios:</strong>
+          no se ceden datos a terceros salvo obligación legal.
+          <strong class="text-stone-700">Derechos:</strong>
+          acceso, rectificación, supresión y demás derechos en
+          <a href="mailto:{{ config.email }}" class="font-semibold text-brand-700 hover:underline">{{ config.email }}</a>.
+          <a href="{% url 'core:politica_privacidad' %}" class="font-semibold text-brand-700 hover:underline">
+            Información adicional
+          </a>.
+        </p>
+      </aside>
+    </form>
+
+    <p class="mt-6 border-t border-stone-200 pt-5 text-center text-sm text-stone-600">
+      ¿Ya tienes cuenta?
+      <a href="{% url 'accounts:login' %}" class="font-semibold text-brand-600 hover:text-brand-700 hover:underline">
+        Inicia sesión
+      </a>
+    </p>
+  </section>
+{% endblock %}

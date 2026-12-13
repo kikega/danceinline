@@ -1,0 +1,134 @@
+{% extends "encuestas/panel_base.html" %}
+
+{% block title %}Resultados: {{ encuesta.titulo }} — Dance Inline Alicante{% endblock %}
+
+{% block panel_heading %}{{ encuesta.titulo }}{% endblock %}
+
+{% block panel_subtitle %}
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
+    <span class="status-badge status-badge--{{ encuesta.estado_clave }}">{{ encuesta.estado_etiqueta }}</span>
+    <span class="rounded-full bg-stone-200 px-2.5 py-0.5 font-semibold text-stone-700">{{ encuesta.get_categoria_display }}</span>
+    <span class="font-medium text-stone-600">
+      {{ total_votos }} {% if total_votos == 1 %}socio ha votado{% else %}socios han votado{% endif %}
+    </span>
+    {% if encuesta.quedada %}
+      <span class="rounded-full bg-brand-50 px-2.5 py-0.5 font-semibold text-brand-800">
+        Quedada: {{ encuesta.quedada.titulo }}
+      </span>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block panel_actions %}
+  <a href="{% url 'encuestas:panel_lista' %}" class="btn-secondary text-xs sm:text-sm">
+    ← Listado
+  </a>
+  <a href="{% url 'encuestas:panel_editar' encuesta.pk %}" class="btn-secondary text-xs sm:text-sm">
+    Editar encuesta
+  </a>
+  {% if encuesta.archivo_pdf %}
+    <a href="{% url 'encuestas:descargar_pdf' encuesta.pk %}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-secondary text-xs sm:text-sm">
+      Ver PDF
+    </a>
+  {% endif %}
+  <a href="{% url 'encuestas:panel_exportar_csv' encuesta.pk %}" class="btn-primary text-xs sm:text-sm">
+    Exportar CSV
+  </a>
+{% endblock %}
+
+{% block panel_body %}
+  {# Desglose por opción #}
+  <section aria-labelledby="desglose-titulo" class="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id="desglose-titulo" class="text-lg font-extrabold text-stone-900">Desglose de votos por opción</h2>
+      <p class="text-xs font-semibold text-stone-500">
+        Tipo: {{ encuesta.get_tipo_seleccion_display }}
+      </p>
+    </div>
+
+    <div class="mt-5 space-y-4">
+      {% for op in opciones_resumen %}
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-stone-900 sm:text-base">{{ op.texto }}</p>
+              {% if op.descripcion %}
+                <p class="mt-0.5 text-xs text-stone-600">{{ op.descripcion }}</p>
+              {% endif %}
+            </div>
+            <p class="text-sm font-extrabold text-brand-700">
+              {{ op.num_votos }} {% if op.num_votos == 1 %}voto{% else %}votos{% endif %} · {{ op.porcentaje }}%
+            </p>
+          </div>
+          <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-stone-200" aria-hidden="true">
+            <div class="h-full rounded-full bg-brand-600" style="width: {{ op.porcentaje }}%"></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# Tabla detallada de respuestas por socio #}
+  <section aria-labelledby="respuestas-titulo" class="mt-6 rounded-2xl border border-stone-200 bg-white shadow-xs">
+    <div class="border-b border-stone-200 px-6 py-4">
+      <h2 id="respuestas-titulo" class="text-lg font-extrabold text-stone-900">
+        Respuestas individuales ({{ total_votos }})
+      </h2>
+      <p class="mt-0.5 text-xs text-stone-500">
+        Listado nominal con las opciones elegidas y alergias o comentarios de cada socio.
+      </p>
+    </div>
+
+    {% if votos %}
+      <div tabindex="0" role="region" aria-labelledby="tabla-respuestas-caption" class="table-wrapper">
+        <table class="responsive-table w-full text-left text-sm">
+          <caption id="tabla-respuestas-caption" class="sr-only">Respuestas individuales de los socios</caption>
+          <thead class="border-b border-stone-200 bg-stone-50 text-xs font-bold uppercase tracking-wider text-stone-600">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Socio</th>
+              <th scope="col" class="px-4 py-3.5">Opciones elegidas</th>
+              <th scope="col" class="px-4 py-3.5">Comentario / Alergias</th>
+              <th scope="col" class="px-6 py-3.5">Fecha</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-200">
+            {% for voto in votos %}
+              <tr class="hover:bg-stone-50/80">
+                <th scope="row" class="px-6 py-4 font-normal">
+                  <p class="font-bold text-stone-900">{{ voto.usuario.get_full_name }}</p>
+                  <p class="text-xs text-stone-500">{{ voto.usuario.email }}</p>
+                </th>
+                <td data-label="Opciones" class="px-4 py-4">
+                  <div class="flex flex-wrap gap-1.5">
+                    {% for op in voto.opciones.all %}
+                      <span class="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-900">
+                        {{ op.texto }}
+                      </span>
+                    {% endfor %}
+                  </div>
+                </td>
+                <td data-label="Comentario" class="px-4 py-4 text-sm text-stone-700">
+                  {% if voto.comentario %}
+                    {{ voto.comentario }}
+                  {% else %}
+                    <span class="text-xs text-stone-400">—</span>
+                  {% endif %}
+                </td>
+                <td data-label="Fecha" class="px-6 py-4 text-xs text-stone-500">
+                  {{ voto.actualizado_en|date:"d/m/Y H:i" }}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="p-10 text-center">
+        <p class="text-sm font-semibold text-stone-600">Todavía no hay votos registrados en esta encuesta.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

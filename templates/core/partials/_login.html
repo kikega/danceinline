@@ -1,0 +1,181 @@
+{% load static %}{% url 'accounts:login' as url_login %}{% url 'accounts:register' as url_register %}{% url 'accounts:reset' as url_reset %}
+
+{# 4 — Acceso: login / registro / recuperar con cambio instantáneo y soporte sin JS #}
+<section id="login" aria-labelledby="login-titulo"
+         class="parallax flex items-center py-20 sm:py-28"
+         style="--section-opacity: 0.34;"
+         data-parallax data-parallax-speed="0.32">
+  <div class="parallax__bg" data-parallax-bg
+       style="background-image: url('{% static 'img/hero.webp' %}'); --bg-pos: 68% center; --bg-pos-md: center center;"
+       role="img" aria-label="Salón de baile western con botas vaqueras y sombrero sobre suelo de madera"></div>
+  <div class="parallax__overlay--section" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    {# Situado a la izquierda para cubrir el contraluz de la puerta y dejar libres las botas a la derecha #}
+    <div class="flex max-w-xl flex-col gap-6">
+
+      {# Cabecera de sección en caja de alto contraste #}
+      <header class="reveal section-banner">
+        <p class="section-badge">
+          <span class="size-2 rounded-full bg-brand-950" aria-hidden="true"></span>
+          El salón tiene llave
+        </p>
+        <h2 id="login-titulo" class="heading-section mt-3 text-brand-50">
+          Acceso de <span class="text-brand-300">socios</span>
+        </h2>
+        <p class="mt-3 text-base font-medium leading-relaxed text-brand-50">
+          Con tu cuenta gratuita desbloqueas la galería multimedia de las quedadas y
+          te mantenemos al tanto de nuevas coreografías, talleres y salidas en Alicante.
+        </p>
+
+        <ul class="mt-5 grid gap-2.5 border-t-2 border-brand-400/35 pt-4 text-sm font-medium text-brand-50 sm:text-base" role="list">
+          <li class="flex items-center gap-3">
+            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-400 text-xs font-bold text-brand-950" aria-hidden="true">✓</span>
+            <span>Álbum completo de fotos y vídeos de cada quedada</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-400 text-xs font-bold text-brand-950" aria-hidden="true">✓</span>
+            <span>Avisos directos de eventos en la Explanada y el salón</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-400 text-xs font-bold text-brand-950" aria-hidden="true">✓</span>
+            <span>Registro gratuito y sin compromiso en menos de un minuto</span>
+          </li>
+        </ul>
+      </header>
+
+      {# Tarjeta de acceso #}
+      <div class="reveal" style="transition-delay: 100ms;">
+        {% if user.is_authenticated %}
+          <div class="card p-8 text-center sm:p-10">
+            <span aria-hidden="true" class="text-4xl">🤠</span>
+            <h3 class="mt-4 text-2xl text-brand-300">
+              ¡Ya estás dentro{% if user.nombre %}, {{ user.nombre }}{% endif %}!
+            </h3>
+            <p class="mt-3 text-sm font-medium leading-relaxed text-brand-50 sm:text-base">
+              La galería de las quedadas ya está desbloqueada para ti.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a href="#quedadas" class="btn-primary px-6 py-2.5 text-sm">Ver la galería</a>
+              <a href="{% url 'accounts:logout' %}" class="btn-outline px-6 py-2.5 text-sm">Cerrar sesión</a>
+            </div>
+          </div>
+        {% else %}
+          <div class="card overflow-hidden"
+               role="group" aria-label="Formularios de acceso">
+
+            {# Pestañas: funcionan con clic instantáneo (JS) y como enlaces reales (sin JS) #}
+            <nav aria-label="Secciones de acceso"
+                 class="grid grid-cols-3 gap-1.5 border-b-2 border-brand-400/40 bg-brand-950 p-2">
+              <a href="{{ url_login }}#login"
+                 data-tab-trigger="login"
+                 {% if not active_tab or active_tab == 'login' or active_tab == 'inicio' %}aria-current="page" data-active="true"{% endif %}
+                 class="rounded-2xl border border-transparent px-2 py-2.5 text-center text-xs font-bold tracking-wide text-brand-100 transition-all hover:border-brand-400/50 hover:bg-brand-900/60 hover:text-brand-50 data-[active=true]:border-brand-200 data-[active=true]:bg-brand-400 data-[active=true]:text-brand-950 data-[active=true]:shadow-md sm:text-sm">
+                Entrar
+              </a>
+              <a href="{{ url_register }}#login"
+                 data-tab-trigger="register"
+                 {% if active_tab == 'register' %}aria-current="page" data-active="true"{% endif %}
+                 class="rounded-2xl border border-transparent px-2 py-2.5 text-center text-xs font-bold tracking-wide text-brand-100 transition-all hover:border-brand-400/50 hover:bg-brand-900/60 hover:text-brand-50 data-[active=true]:border-brand-200 data-[active=true]:bg-brand-400 data-[active=true]:text-brand-950 data-[active=true]:shadow-md sm:text-sm">
+                Crear cuenta
+              </a>
+              <a href="{{ url_reset }}#login"
+                 data-tab-trigger="reset"
+                 {% if active_tab == 'reset' or active_tab == 'reset-confirm' %}aria-current="page" data-active="true"{% endif %}
+                 class="rounded-2xl border border-transparent px-2 py-2.5 text-center text-xs font-bold tracking-wide text-brand-100 transition-all hover:border-brand-400/50 hover:bg-brand-900/60 hover:text-brand-50 data-[active=true]:border-brand-200 data-[active=true]:bg-brand-400 data-[active=true]:text-brand-950 data-[active=true]:shadow-md sm:text-sm">
+                ¿Contraseña?
+              </a>
+            </nav>
+
+            {# Panel: Entrar #}
+            <div data-tab-panel="login" {% if active_tab and active_tab != 'login' and active_tab != 'inicio' %}hidden{% endif %}
+                 class="p-6 sm:p-8">
+              <h3 class="text-xl text-brand-300">Bienvenido de vuelta</h3>
+              <p class="mt-1 text-sm font-medium text-brand-100">Entra con tu correo y contraseña de socio.</p>
+
+              <form method="post" action="{{ url_login }}" class="mt-6" novalidate>
+                {% csrf_token %}
+                {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+                {% if login_form.non_field_errors %}
+                  <div role="alert" class="mb-4 rounded-xl border-2 border-red-400 bg-red-950/90 px-4 py-3 text-sm font-semibold text-red-100">
+                    {{ login_form.non_field_errors }}
+                  </div>
+                {% endif %}
+                <div class="space-y-4">
+                  {% include "accounts/partials/_field.html" with field=login_form.username %}
+                  {% include "accounts/partials/_field.html" with field=login_form.password %}
+                </div>
+                <button type="submit" class="btn-primary mt-6 w-full py-3 text-base">Entrar al salón</button>
+              </form>
+
+              <p class="mt-5 text-center text-xs font-medium text-brand-100">
+                ¿Se te olvidó la contraseña?
+                <a href="{{ url_reset }}#login" data-tab-trigger="reset" class="font-bold text-brand-300 underline decoration-brand-300 underline-offset-2 hover:text-brand-200">
+                  Recupérala aquí
+                </a>
+              </p>
+            </div>
+
+            {# Panel: Crear cuenta #}
+            <div data-tab-panel="register" {% if active_tab != 'register' %}hidden{% endif %}
+                 class="p-6 sm:p-8">
+              <h3 class="text-xl text-brand-300">Únete al club</h3>
+              <p class="mt-1 text-sm font-medium text-brand-100">Gratis y en un minuto. Solo pedimos lo imprescindible.</p>
+
+              <form method="post" action="{{ url_register }}" class="mt-6" novalidate>
+                {% csrf_token %}
+                {% if register_form.non_field_errors %}
+                  <div role="alert" class="mb-4 rounded-xl border-2 border-red-400 bg-red-950/90 px-4 py-3 text-sm font-semibold text-red-100">
+                    {{ register_form.non_field_errors }}
+                  </div>
+                {% endif %}
+                <div class="space-y-4">
+                  {% include "accounts/partials/_field.html" with field=register_form.email %}
+                  {% include "accounts/partials/_field.html" with field=register_form.nombre %}
+                  {% include "accounts/partials/_field.html" with field=register_form.password1 %}
+                  {% include "accounts/partials/_field.html" with field=register_form.password2 %}
+                </div>
+                <button type="submit" class="btn-primary mt-6 w-full py-3 text-base">Crear mi cuenta</button>
+              </form>
+            </div>
+
+            {# Panel: Recuperar contraseña (pedir enlace por email) #}
+            <div data-tab-panel="reset" {% if active_tab != 'reset' %}hidden{% endif %}
+                 class="p-6 sm:p-8">
+              <h3 class="text-xl text-brand-300">Recuperar contraseña</h3>
+              <p class="mt-1 text-sm font-medium text-brand-100">
+                Escribe tu correo y te enviaremos un enlace seguro para elegir una nueva.
+              </p>
+
+              <form method="post" action="{{ url_reset }}" class="mt-6" novalidate>
+                {% csrf_token %}
+                <div class="space-y-4">
+                  {% include "accounts/partials/_field.html" with field=reset_form.email %}
+                </div>
+                <button type="submit" class="btn-primary mt-6 w-full py-3 text-base">Enviar enlace</button>
+              </form>
+            </div>
+
+            {# Panel: Definir nueva contraseña (solo desde el enlace del email) #}
+            {% if reset_password_form %}
+              <div data-tab-panel="reset-confirm" {% if active_tab != 'reset-confirm' %}hidden{% endif %}
+                   class="p-6 sm:p-8">
+                <h3 class="text-xl text-brand-300">Elige tu nueva contraseña</h3>
+                <p class="mt-1 text-sm font-medium text-brand-100">El enlace es válido, ya casi está.</p>
+
+                <form method="post" action="{% url 'accounts:reset_confirm' uidb64=uidb64 token=token %}" class="mt-6" novalidate>
+                  {% csrf_token %}
+                  <div class="space-y-4">
+                    {% include "accounts/partials/_field.html" with field=reset_password_form.password1 %}
+                    {% include "accounts/partials/_field.html" with field=reset_password_form.password2 %}
+                  </div>
+                  <button type="submit" class="btn-primary mt-6 w-full py-3 text-base">Guardar contraseña</button>
+                </form>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

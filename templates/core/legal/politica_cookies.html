@@ -1,0 +1,194 @@
+{% extends "core/legal/legal_base.html" %}
+
+{% block title %}Política de Cookies — {{ config.nombre_club|default:'Dance Inline Alicante' }}{% endblock %}
+{% block meta_description %}Política de Cookies de {{ config.nombre_club|default:'Dance Inline Alicante' }} conforme al Art. 22.2 LSSI-CE, RGPD, LOPDGDD y Guía de Cookies de la AEPD.{% endblock %}
+{% block legal_heading %}Política de Cookies{% endblock %}
+{% block legal_subtitle %}Información clara sobre las cookies y contenido externo de terceros utilizados en este sitio web, conforme al artículo 22.2 de la LSSI-CE, la Directiva ePrivacy, el RGPD y la Guía sobre el uso de las cookies de la AEPD.{% endblock %}
+
+{% block legal_body %}
+  <section aria-labelledby="pc-que-son">
+    <h2 id="pc-que-son" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      1. ¿Qué son las cookies?
+    </h2>
+    <p class="mt-3">
+      Las cookies son pequeños archivos de texto que los sitios web almacenan en tu navegador o dispositivo al
+      visitarlos. Permiten, por ejemplo, mantener segura tu sesión iniciada como socio, proteger los formularios
+      frente a ataques o recordar tus preferencias de privacidad.
+    </p>
+  </section>
+
+  <section aria-labelledby="pc-tipos">
+    <h2 id="pc-tipos" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      2. Tipos de cookies que utilizamos
+    </h2>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li>
+        <strong class="text-stone-900">Cookies técnicas o estrictamente necesarias (exentas de consentimiento):</strong>
+        imprescindibles para el funcionamiento básico del sitio web, la seguridad de los formularios (CSRF), el inicio
+        de sesión de socios registrados y el almacenamiento de tu propia decisión sobre cookies. No requieren consentimiento
+        previo conforme al artículo 22.2 de la LSSI-CE.
+      </li>
+      <li>
+        <strong class="text-stone-900">Contenido externo de terceros — Google Maps (requieren consentimiento):</strong>
+        permiten mostrar el mapa interactivo del punto de encuentro en el pie de página. Permanecen
+        <strong class="text-stone-900">bloqueadas por defecto</strong> y no se cargan ni instalan cookies de Google
+        hasta que otorgues tu consentimiento expreso.
+      </li>
+    </ul>
+    <p class="mt-3">
+      Este sitio web <strong class="text-stone-900">no utiliza cookies publicitarias ni de seguimiento comportamental</strong>.
+    </p>
+  </section>
+
+  <section aria-labelledby="pc-tabla">
+    <h2 id="pc-tabla" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      3. Inventario detallado de cookies
+    </h2>
+    <p class="mt-3">
+      A continuación se enumeran las cookies técnicas propias y las cookies de terceros que pueden instalarse si
+      aceptas el contenido externo embebido:
+    </p>
+
+    <div class="table-wrapper mt-5 rounded-2xl border border-stone-200 bg-white">
+      <table class="responsive-table w-full text-left text-sm">
+        <thead class="bg-stone-100 text-xs font-bold uppercase tracking-wider text-stone-700">
+          <tr>
+            <th scope="col" class="px-4 py-3.5">Cookie</th>
+            <th scope="col" class="px-4 py-3.5">Titular</th>
+            <th scope="col" class="px-4 py-3.5">Finalidad</th>
+            <th scope="col" class="px-4 py-3.5">Duración</th>
+            <th scope="col" class="px-4 py-3.5">Consentimiento</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200">
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-mono text-xs font-bold text-stone-900">csrftoken</th>
+            <td data-label="Titular" class="px-4 py-3.5 text-stone-700">Propia ({{ dominio_actual }})</td>
+            <td data-label="Finalidad" class="px-4 py-3.5 text-stone-700">
+              Técnica / Seguridad. Protege formularios de acceso, registro y encuestas contra falsificación de peticiones (CSRF).
+            </td>
+            <td data-label="Duración" class="px-4 py-3.5 text-stone-700">Hasta 1 año</td>
+            <td data-label="Consentimiento" class="px-4 py-3.5">
+              <span class="status-badge status-badge--activa">Exenta (necesaria)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-mono text-xs font-bold text-stone-900">sessionid</th>
+            <td data-label="Titular" class="px-4 py-3.5 text-stone-700">Propia ({{ dominio_actual }})</td>
+            <td data-label="Finalidad" class="px-4 py-3.5 text-stone-700">
+              Técnica / Autenticación. Mantiene la sesión iniciada de socios registrados y los mensajes del sistema.
+            </td>
+            <td data-label="Duración" class="px-4 py-3.5 text-stone-700">14 días o al cerrar sesión</td>
+            <td data-label="Consentimiento" class="px-4 py-3.5">
+              <span class="status-badge status-badge--activa">Exenta (necesaria)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-mono text-xs font-bold text-stone-900">danceinline_cookie_consent</th>
+            <td data-label="Titular" class="px-4 py-3.5 text-stone-700">Propia ({{ dominio_actual }})</td>
+            <td data-label="Finalidad" class="px-4 py-3.5 text-stone-700">
+              Técnica / Preferencias de privacidad. Guarda tu elección sobre cookies para respetarla en futuras visitas.
+            </td>
+            <td data-label="Duración" class="px-4 py-3.5 text-stone-700">12 meses</td>
+            <td data-label="Consentimiento" class="px-4 py-3.5">
+              <span class="status-badge status-badge--activa">Exenta (necesaria)</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="px-4 py-3.5 font-mono text-xs font-bold text-stone-900">NID, SOCS, AEC, CONSENT</th>
+            <td data-label="Titular" class="px-4 py-3.5 text-stone-700">Terceros (Google LLC — Google Maps)</td>
+            <td data-label="Finalidad" class="px-4 py-3.5 text-stone-700">
+              Contenido externo embebido. Permite mostrar el mapa interactivo de Google Maps y recordar preferencias del visor de mapas. Solo se instalan si aceptas esta categoría.
+            </td>
+            <td data-label="Duración" class="px-4 py-3.5 text-stone-700">Entre 6 y 13 meses</td>
+            <td data-label="Consentimiento" class="px-4 py-3.5">
+              <span class="status-badge status-badge--programada">Requiere consentimiento</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="pc-gestion">
+    <h2 id="pc-gestion" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      4. Gestión y revocación del consentimiento
+    </h2>
+    <p class="mt-3">
+      Puedes aceptar, rechazar o modificar tus preferencias de cookies en cualquier momento, con la misma facilidad
+      con la que otorgaste tu consentimiento, utilizando el botón siguiente o el enlace «Configurar cookies» presente
+      en el pie de todas las páginas:
+    </p>
+
+    <div class="mt-5 flex flex-col gap-4 rounded-2xl border border-brand-200 bg-brand-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-700">Estado actual en este navegador</p>
+        <p class="mt-1 text-sm font-semibold text-stone-900" data-cookie-status-text>
+          Solo cookies técnicas necesarias (contenido externo bloqueado hasta que elijas una opción).
+        </p>
+      </div>
+      <button type="button"
+              command="show-modal"
+              commandfor="cookie-settings-dialog"
+              data-cookie-open-settings
+              class="btn-primary shrink-0">
+        Configurar o revocar cookies
+      </button>
+    </div>
+  </section>
+
+  <section aria-labelledby="pc-navegadores">
+    <h2 id="pc-navegadores" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      5. Cómo bloquear o eliminar cookies desde tu navegador
+    </h2>
+    <p class="mt-3">
+      Además de nuestro panel de configuración, puedes consultar, bloquear o eliminar las cookies almacenadas desde
+      los ajustes de tu navegador habitual:
+    </p>
+    <ul class="mt-3 list-disc space-y-2 pl-6">
+      <li>
+        <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-brand-700 underline-offset-2 hover:underline">Google Chrome</a>
+      </li>
+      <li>
+        <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-brand-700 underline-offset-2 hover:underline">Mozilla Firefox</a>
+      </li>
+      <li>
+        <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-brand-700 underline-offset-2 hover:underline">Apple Safari</a>
+      </li>
+      <li>
+        <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-brand-700 underline-offset-2 hover:underline">Microsoft Edge</a>
+      </li>
+    </ul>
+    <p class="mt-3 text-xs text-stone-600">
+      Ten en cuenta que desactivar las cookies técnicas desde el navegador puede impedir el inicio de sesión en la zona
+      de socios o el envío seguro de formularios.
+    </p>
+  </section>
+
+  <section aria-labelledby="pc-transferencias">
+    <h2 id="pc-transferencias" class="text-xl font-extrabold text-stone-900 sm:text-2xl">
+      6. Transferencias internacionales y más información
+    </h2>
+    <p class="mt-3">
+      Si autorizas la carga de Google Maps, Google LLC puede transferir datos técnicos a Estados Unidos al amparo del
+      <em>Marco de Privacidad de Datos UE-EE. UU.</em> (Data Privacy Framework). Puedes consultar la política de
+      Google en
+      <a href="https://policies.google.com/privacy?hl=es" target="_blank" rel="noopener noreferrer"
+         class="font-semibold text-brand-700 underline-offset-2 hover:underline">
+        policies.google.com/privacy
+      </a>.
+    </p>
+    <p class="mt-3">
+      Para obtener información completa sobre el responsable del tratamiento, el ejercicio de tus derechos y la
+      reclamación ante la <strong class="text-stone-900">Agencia Española de Protección de Datos (AEPD)</strong>,
+      consulta nuestra
+      <a href="{% url 'core:politica_privacidad' %}" class="font-semibold text-brand-700 underline-offset-2 hover:underline">
+        Política de Privacidad
+      </a>.
+    </p>
+  </section>
+{% endblock %}

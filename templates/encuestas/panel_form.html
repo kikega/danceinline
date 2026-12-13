@@ -1,0 +1,303 @@
+{% extends "encuestas/panel_base.html" %}
+
+{% block title %}{% if es_edicion %}Editar encuesta{% else %}Nueva encuesta{% endif %} — Dance Inline Alicante{% endblock %}
+
+{% block panel_heading %}
+  {% if es_edicion %}Editar encuesta{% else %}Crear nueva encuesta{% endif %}
+{% endblock %}
+
+{% block panel_subtitle %}
+  <p class="mt-1.5 max-w-2xl text-sm text-stone-600">
+    {% if es_edicion %}
+      Modifica los detalles, opciones, vigencia o documento PDF de «{{ encuesta.titulo }}».
+    {% else %}
+      Configura una encuesta para comidas, cenas, viajes o encuentros. Si la vinculas a una quedada aparecerá también como popup en su anuncio.
+    {% endif %}
+  </p>
+{% endblock %}
+
+{% block panel_actions %}
+  <a href="{% url 'encuestas:panel_lista' %}" class="btn-secondary text-xs sm:text-sm">
+    ← Volver al listado
+  </a>
+  {% if es_edicion %}
+    <a href="{% url 'encuestas:panel_resultados' encuesta.pk %}" class="btn-primary text-xs sm:text-sm">
+      Ver resultados ({{ total_votos }})
+    </a>
+  {% endif %}
+{% endblock %}
+
+{% block panel_body %}
+  <form method="post"
+        enctype="multipart/form-data"
+        class="space-y-6"
+        novalidate>
+    {% csrf_token %}
+
+    {% if form.errors or formset.errors or formset.non_form_errors %}
+      <div role="alert" class="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+        <p class="font-bold">Revisa los siguientes campos antes de guardar:</p>
+        {% if form.non_field_errors %}
+          <ul class="mt-1.5 list-disc pl-5">
+            {% for err in form.non_field_errors %}<li>{{ err }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if formset.non_form_errors %}
+          <ul class="mt-1.5 list-disc pl-5">
+            {% for err in formset.non_form_errors %}<li>{{ err }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if es_edicion and total_votos > 0 %}
+      <div class="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-3.5 text-sm text-amber-900">
+        <strong>Aviso:</strong> Esta encuesta ya tiene <strong>{{ total_votos }}</strong> {% if total_votos == 1 %}voto registrado{% else %}votos registrados{% endif %}. Si eliminas una opción existente, los socios que la eligieron perderán esa selección.
+      </div>
+    {% endif %}
+
+    {# 1. Información general #}
+    <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-lg font-extrabold text-stone-900">1. Información general</h2>
+      <p class="mt-1 text-sm text-stone-500">Define el título, el tipo de evento y si se vincula a una quedada concreta.</p>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="{{ form.titulo.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.titulo.label }} <span aria-hidden="true" class="text-brand-600">*</span>
+          </label>
+          {{ form.titulo }}
+          {% if form.titulo.errors %}<p role="alert" class="field-error">⚠ {{ form.titulo.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.categoria.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.categoria.label }}
+          </label>
+          {{ form.categoria }}
+          {% if form.categoria.errors %}<p role="alert" class="field-error">⚠ {{ form.categoria.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.tipo_seleccion.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.tipo_seleccion.label }}
+          </label>
+          {{ form.tipo_seleccion }}
+          {% if form.tipo_seleccion.errors %}<p role="alert" class="field-error">⚠ {{ form.tipo_seleccion.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="{{ form.quedada.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.quedada.label }}
+          </label>
+          {{ form.quedada }}
+          <p class="mt-1 text-xs text-stone-500">{{ form.quedada.help_text }}</p>
+          {% if form.quedada.errors %}<p role="alert" class="field-error">⚠ {{ form.quedada.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="{{ form.descripcion.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.descripcion.label }}
+          </label>
+          {{ form.descripcion }}
+          <p class="mt-1 text-xs text-stone-500">{{ form.descripcion.help_text }}</p>
+          {% if form.descripcion.errors %}<p role="alert" class="field-error">⚠ {{ form.descripcion.errors|join:", " }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    {# 2. Documento PDF informativo #}
+    <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-lg font-extrabold text-stone-900">2. Documento PDF informativo (opcional)</h2>
+      <p class="mt-1 text-sm text-stone-500">Adjunta la carta del restaurante, el programa del viaje o la normativa del encuentro en formato PDF (máx. 10 MB).</p>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.archivo_pdf.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.archivo_pdf.label }}
+          </label>
+          <div class="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-4">
+            {{ form.archivo_pdf }}
+            {% if es_edicion and encuesta.archivo_pdf %}
+              <p class="mt-2.5 text-xs text-stone-600">
+                Documento actual:
+                <a href="{% url 'encuestas:descargar_pdf' encuesta.pk %}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="font-semibold text-brand-700 hover:underline">
+                  Abrir PDF actual ↗
+                </a>
+              </p>
+            {% endif %}
+          </div>
+          {% if form.archivo_pdf.errors %}<p role="alert" class="field-error">⚠ {{ form.archivo_pdf.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.nombre_pdf.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.nombre_pdf.label }}
+          </label>
+          {{ form.nombre_pdf }}
+          <p class="mt-1 text-xs text-stone-500">{{ form.nombre_pdf.help_text }}</p>
+          {% if form.nombre_pdf.errors %}<p role="alert" class="field-error">⚠ {{ form.nombre_pdf.errors|join:", " }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    {# 3. Opciones de votación (formset dinámico) #}
+    <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8" data-option-formset>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-stone-900">3. Opciones de la encuesta</h2>
+          <p class="mt-1 text-sm text-stone-500">Añade al menos 2 opciones. Puedes incluir precio o detalles breves en cada una.</p>
+        </div>
+        <button type="button" class="btn-secondary min-h-10 px-4 py-2 text-xs sm:text-sm" data-add-option>
+          + Añadir opción
+        </button>
+      </div>
+
+      {{ formset.management_form }}
+
+      <div class="mt-5 space-y-3" data-option-list>
+        {% for opt_form in formset %}
+          <div class="rounded-xl border border-stone-200 bg-stone-50 p-4" data-option-row>
+            {% for hidden in opt_form.hidden_fields %}{{ hidden }}{% endfor %}
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-start">
+              <div class="sm:col-span-5">
+                <label for="{{ opt_form.texto.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                  Texto de la opción
+                </label>
+                {{ opt_form.texto }}
+                {% if opt_form.texto.errors %}<p role="alert" class="field-error">⚠ {{ opt_form.texto.errors|join:", " }}</p>{% endif %}
+              </div>
+              <div class="sm:col-span-5">
+                <label for="{{ opt_form.descripcion.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                  Detalle opcional
+                </label>
+                {{ opt_form.descripcion }}
+              </div>
+              <div class="sm:col-span-1">
+                <label for="{{ opt_form.orden.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                  Orden
+                </label>
+                {{ opt_form.orden }}
+              </div>
+              <div class="flex items-end justify-end sm:col-span-1 sm:pt-5">
+                <span class="hidden">{{ opt_form.DELETE }}</span>
+                <button type="button"
+                        class="btn-danger min-h-11 w-full px-3 py-2 text-xs sm:w-auto"
+                        data-remove-option
+                        aria-label="Quitar opción">
+                  Quitar
+                </button>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <template data-option-template>
+        <div class="rounded-xl border border-stone-200 bg-stone-50 p-4" data-option-row>
+          {% for hidden in formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-start">
+            <div class="sm:col-span-5">
+              <label for="{{ formset.empty_form.texto.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                Texto de la opción
+              </label>
+              {{ formset.empty_form.texto }}
+            </div>
+            <div class="sm:col-span-5">
+              <label for="{{ formset.empty_form.descripcion.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                Detalle opcional
+              </label>
+              {{ formset.empty_form.descripcion }}
+            </div>
+            <div class="sm:col-span-1">
+              <label for="{{ formset.empty_form.orden.id_for_label }}" class="mb-1 block text-xs font-semibold text-stone-700">
+                Orden
+              </label>
+              {{ formset.empty_form.orden }}
+            </div>
+            <div class="flex items-end justify-end sm:col-span-1 sm:pt-5">
+              <span class="hidden">{{ formset.empty_form.DELETE }}</span>
+              <button type="button"
+                      class="btn-danger min-h-11 w-full px-3 py-2 text-xs sm:w-auto"
+                      data-remove-option
+                      aria-label="Quitar opción">
+                Quitar
+              </button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    {# 4. Vigencia y configuración #}
+    <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+      <h2 class="text-lg font-extrabold text-stone-900">4. Vigencia y opciones avanzadas</h2>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div>
+          <label for="{{ form.fecha_inicio.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.fecha_inicio.label }}
+          </label>
+          {{ form.fecha_inicio }}
+          <p class="mt-1 text-xs text-stone-500">{{ form.fecha_inicio.help_text }}</p>
+          {% if form.fecha_inicio.errors %}<p role="alert" class="field-error">⚠ {{ form.fecha_inicio.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div>
+          <label for="{{ form.fecha_fin.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.fecha_fin.label }}
+          </label>
+          {{ form.fecha_fin }}
+          <p class="mt-1 text-xs text-stone-500">{{ form.fecha_fin.help_text }}</p>
+          {% if form.fecha_fin.errors %}<p role="alert" class="field-error">⚠ {{ form.fecha_fin.errors|join:", " }}</p>{% endif %}
+        </div>
+
+        <div class="space-y-3 sm:col-span-2">
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            {{ form.activa }}
+            <span>
+              <span class="block text-sm font-bold text-stone-900">{{ form.activa.label }}</span>
+              <span class="block text-xs text-stone-600">{{ form.activa.help_text }}</span>
+            </span>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            {{ form.mostrar_resultados }}
+            <span>
+              <span class="block text-sm font-bold text-stone-900">{{ form.mostrar_resultados.label }}</span>
+              <span class="block text-xs text-stone-600">{{ form.mostrar_resultados.help_text }}</span>
+            </span>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3.5">
+            {{ form.permitir_comentario }}
+            <span>
+              <span class="block text-sm font-bold text-stone-900">{{ form.permitir_comentario.label }}</span>
+              <span class="block text-xs text-stone-600">{{ form.permitir_comentario.help_text }}</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="{{ form.etiqueta_comentario.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-stone-700">
+            {{ form.etiqueta_comentario.label }}
+          </label>
+          {{ form.etiqueta_comentario }}
+        </div>
+      </div>
+    </section>
+
+    {# Botones finales #}
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <a href="{% url 'encuestas:panel_lista' %}" class="btn-secondary px-5 py-2.5 text-sm">
+        Cancelar
+      </a>
+      <button type="submit" class="btn-primary px-6 py-2.5 text-sm">
+        {% if es_edicion %}Guardar cambios{% else %}Publicar encuesta{% endif %}
+      </button>
+    </div>
+  </form>
+{% endblock %}

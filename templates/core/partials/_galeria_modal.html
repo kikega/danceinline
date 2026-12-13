@@ -1,0 +1,51 @@
+{# Visor modal nativo <dialog> para la galería (solo socios) #}
+{{ galeria_data|json_script:"galeria-data" }}
+
+<dialog id="galeria-modal"
+        class="galeria-dialog"
+        closedby="any"
+        data-galeria
+        aria-labelledby="galeria-modal-counter">
+  <div class="relative flex max-h-[92dvh] flex-col">
+    <div class="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5 sm:px-6">
+      <p id="galeria-modal-counter" class="font-display text-sm text-brand-200" data-galeria-counter aria-live="polite"></p>
+      <form method="dialog">
+        <button type="submit"
+                class="grid size-9 place-items-center rounded-full text-brand-100 transition-colors hover:bg-white/10"
+                data-galeria-close
+                aria-label="Cerrar galería">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <figure class="flex min-h-56 flex-1 items-center justify-center overflow-hidden bg-black/85 sm:min-h-80"
+            data-galeria-media>
+    </figure>
+
+    <figcaption class="px-5 py-3.5 text-center text-sm text-brand-100/90 sm:px-6"
+                data-galeria-caption></figcaption>
+
+    <button type="button"
+            class="absolute left-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-brand-950/90 text-brand-100 shadow-lg transition-all hover:scale-105 hover:border-brand-300 hover:bg-brand-900 sm:left-4"
+            data-galeria-prev
+            aria-label="Foto o vídeo anterior">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <button type="button"
+            class="absolute right-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-brand-950/90 text-brand-100 shadow-lg transition-all hover:scale-105 hover:border-brand-300 hover:bg-brand-900 sm:right-4"
+            data-galeria-next
+            aria-label="Foto o vídeo siguiente">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 6l6 6-6 6"/>
+      </svg>
+    </button>
+  </div>
+</dialog>

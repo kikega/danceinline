@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  body {
+    @apply bg-white font-body text-stone-800 antialiased selection:bg-brand-500/20 selection:text-stone-950;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    @apply font-display font-extrabold tracking-tight text-stone-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200 cursor-pointer;
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply btn border border-stone-300 bg-white text-stone-800 hover:border-stone-400 hover:bg-stone-100;
+  }
+
+  .btn-danger {
+    @apply btn border border-red-200 bg-red-50 text-red-700 hover:border-red-300 hover:bg-red-100;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600;
+  }
+
+  .heading-hero {
+    font-size: clamp(3rem, 3vw + 1.5rem, 4.375rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .heading-section {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  /* --- Formularios accesibles (mobile tap targets >= 48px) ---------- */
+  .input {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-height: 48px;
+    @apply w-full rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-stone-900 placeholder:text-stone-400 transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none;
+  }
+
+  .input:user-invalid {
+    @apply border-red-500;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-xs font-semibold text-red-600;
+  }
+
+  /* --- Badges de estado de encuestas -------------------------------- */
+  .status-badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold;
+  }
+
+  .status-badge--activa {
+    @apply bg-emerald-100 text-emerald-800;
+  }
+
+  .status-badge--programada {
+    @apply bg-amber-100 text-amber-900;
+  }
+
+  .status-badge--finalizada {
+    @apply bg-stone-200 text-stone-700;
+  }
+
+  .status-badge--inactiva {
+    @apply bg-red-100 text-red-800;
+  }
+}
+
+/* --- Elevación de la barra de navegación al hacer scroll ------------ */
+header[data-navbar]:has([data-scrolled]) {
+  @apply shadow-sm;
+}
+
+/* --- Contención de scroll en modales nativos (Modern Web Guidance) -- */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* --- Dialog nativo para galería ------------------------------------ */
+dialog.galeria-dialog {
+  margin: auto;
+  max-width: min(92vw, 64rem);
+  max-height: 92dvh;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 1rem;
+  background: #1c1917;
+  color: #fafaf9;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgb(0 0 0 / 0.65);
+}
+
+dialog.galeria-dialog::backdrop {
+  background: rgb(28 25 23 / 0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* --- Dialog nativo para encuestas ---------------------------------- */
+dialog.encuesta-dialog {
+  margin: auto;
+  max-width: min(94vw, 42rem);
+  max-height: 90dvh;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #292524;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgb(28 25 23 / 0.35);
+}
+
+dialog.encuesta-dialog::backdrop,
+dialog.confirm-dialog::backdrop,
+dialog.cookie-dialog::backdrop {
+  background: rgb(28 25 23 / 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* --- Dialog nativo de configuración de cookies --------------------- */
+dialog.cookie-dialog {
+  margin: auto;
+  max-width: min(94vw, 38rem);
+  max-height: 90dvh;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #292524;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgb(28 25 23 / 0.35);
+}
+
+/* --- Interruptor accesible (role="switch") para cookies ------------ */
+.cookie-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: #d6d3d1;
+  border: 1px solid #a8a29e;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cookie-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s ease;
+}
+
+.cookie-switch:checked {
+  background-color: #c2410c;
+  border-color: #c2410c;
+}
+
+.cookie-switch:checked::before {
+  transform: translateX(1.25rem);
+}
+
+.cookie-switch:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-switch,
+  .cookie-switch::before {
+    transition: none;
+  }
+}
+
+/* --- Dialog nativo de confirmación destructiva --------------------- */
+dialog.confirm-dialog {
+  margin: auto;
+  max-width: min(92vw, 28rem);
+  width: 100%;
+  padding: 0;
+  border: 1px solid #e7e5e4;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #292524;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgb(28 25 23 / 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.encuesta-dialog[open],
+  dialog.confirm-dialog[open],
+  dialog.cookie-dialog[open],
+  dialog.galeria-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  @starting-style {
+    dialog.encuesta-dialog[open],
+    dialog.confirm-dialog[open],
+    dialog.cookie-dialog[open],
+    dialog.galeria-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+/* --- Tablas responsivas con @container (panel de administración) --- */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.responsive-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.responsive-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody {
+    padding: 0.75rem;
+  }
+
+  .responsive-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #e7e5e4;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .responsive-table tbody th {
+    background: #fafaf9;
+    border-bottom: 1px solid #e7e5e4;
+    padding: 0.875rem 1rem;
+  }
+
+  .responsive-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    text-align: right;
+  }
+
+  .responsive-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #78716c;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
